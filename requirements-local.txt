@@ -24,3 +24,8 @@ truststore==0.10.5
 typing_extensions==4.16.0
 wheel==0.48.0
 pytest==9.2.0
+alembic==1.20.1
+fastapi==0.168.4
+SQLAlchemy==2.1.10
+uvicorn==0.58.0
+
