@@ -1,0 +1,31 @@
+{
+  "restaurants_processed": 120,
+  "dishes_processed": 3000,
+  "price_distribution": {
+    "standard": 1081,
+    "budget": 1390,
+    "economy": 408,
+    "premium": 121
+  },
+  "spice_distribution": {
+    "spicy": 689,
+    "mild": 965,
+    "medium": 1346
+  },
+  "preparation_distribution": {
+    "fast": 432,
+    "moderate": 1714,
+    "slow": 854
+  },
+  "city_distribution": {
+    "Bengaluru": 500,
+    "Mumbai": 500,
+    "Delhi": 500,
+    "Hyderabad": 500,
+    "Pune": 500,
+    "Chennai": 500
+  },
+  "flagged_restaurants": 6,
+  "original_ids_preserved": true,
+  "official_eval_used_for_training": false
+}

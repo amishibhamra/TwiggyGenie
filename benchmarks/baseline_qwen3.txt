@@ -1,0 +1,28 @@
+============================================================
+TWIGGY GENIE - LOCAL AI ENGINE
+============================================================
+Model: Qwen3-1.7B-Q8_0.gguf
+Loading model into memory...
+Model loading time: 0.36 seconds
+Process RAM: 0.31 GB
+
+Generating response locally...
+
+AI RESPONSE:
+<think>
+
+</think>
+
+1. Vegetable biryani  
+2. Chickpea curry  
+3. Spicy paneer tikka (vegan option)
+
+PERFORMANCE METRICS
+----------------------------------------
+Response time: 2.70 seconds
+Generated tokens: 31
+Effective tokens per second: 11.48
+Process RAM: 2.03 GB
+
+Inference completed locally.
+External LLM API calls: 0

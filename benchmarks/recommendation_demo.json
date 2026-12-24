@@ -1,0 +1,505 @@
+[
+  {
+    "scenario": "Spicy vegetarian food without peanuts",
+    "request": {
+      "city": "Bengaluru",
+      "diet": "veg",
+      "budget": 300,
+      "allergens": [
+        "peanut"
+      ],
+      "spice": "spicy",
+      "strict_spice": true,
+      "limit": 3
+    },
+    "results": {
+      "city": "bengaluru",
+      "total_candidates": 500,
+      "eligible_dishes": 22,
+      "returned_dishes": 3,
+      "rejection_summary": {
+        "budget_violation": 82,
+        "diet_violation": 92,
+        "spice_mismatch": 187,
+        "allergen_violation": 67,
+        "restaurant_closed": 50
+      },
+      "recommendations": [
+        {
+          "dish_id": "D1511",
+          "dish_name": "Pav Bhaji (Large)",
+          "restaurant_id": "R061",
+          "restaurant_name": "Royal Darbar 61",
+          "city": "Bengaluru",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "gluten",
+            "dairy"
+          ],
+          "price": 114,
+          "quantity": 1,
+          "total_price": 114,
+          "spice_level": 4,
+          "spice_category": "spicy",
+          "prep_minutes": 18,
+          "dish_rating": 4.9,
+          "restaurant_rating": 3.7,
+          "recommendation_score": 0.7782,
+          "delivery": null
+        },
+        {
+          "dish_id": "D1216",
+          "dish_name": "Kadai Paneer (Combo)",
+          "restaurant_id": "R049",
+          "restaurant_name": "Chaat House 49",
+          "city": "Bengaluru",
+          "cuisine": "North Indian",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "dairy"
+          ],
+          "price": 184,
+          "quantity": 1,
+          "total_price": 184,
+          "spice_level": 4,
+          "spice_category": "spicy",
+          "prep_minutes": 25,
+          "dish_rating": 4.9,
+          "restaurant_rating": 4.1,
+          "recommendation_score": 0.7061,
+          "delivery": null
+        },
+        {
+          "dish_id": "D0925",
+          "dish_name": "Pav Bhaji (Combo)",
+          "restaurant_id": "R037",
+          "restaurant_name": "Urban Co 37",
+          "city": "Bengaluru",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "gluten",
+            "dairy"
+          ],
+          "price": 170,
+          "quantity": 1,
+          "total_price": 170,
+          "spice_level": 4,
+          "spice_category": "spicy",
+          "prep_minutes": 15,
+          "dish_rating": 4.2,
+          "restaurant_rating": 3.7,
+          "recommendation_score": 0.7023,
+          "delivery": null
+        }
+      ]
+    },
+    "result_count": 3,
+    "latency_ms": 0.455
+  },
+  {
+    "scenario": "Jain-friendly lunch",
+    "request": {
+      "city": "Mumbai",
+      "diet": "jain",
+      "budget": 400,
+      "limit": 3
+    },
+    "results": {
+      "city": "mumbai",
+      "total_candidates": 500,
+      "eligible_dishes": 83,
+      "returned_dishes": 3,
+      "rejection_summary": {
+        "diet_violation": 336,
+        "budget_violation": 31,
+        "restaurant_closed": 50
+      },
+      "recommendations": [
+        {
+          "dish_id": "D2434",
+          "dish_name": "Idli Sambar (Combo)",
+          "restaurant_id": "R098",
+          "restaurant_name": "Dosa Junction 98",
+          "city": "Mumbai",
+          "cuisine": "South Indian",
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "price": 231,
+          "quantity": 1,
+          "total_price": 231,
+          "spice_level": 0,
+          "spice_category": "mild",
+          "prep_minutes": 10,
+          "dish_rating": 4.6,
+          "restaurant_rating": 3.7,
+          "recommendation_score": 0.7687,
+          "delivery": null
+        },
+        {
+          "dish_id": "D2439",
+          "dish_name": "Medu Vada (Special)",
+          "restaurant_id": "R098",
+          "restaurant_name": "Dosa Junction 98",
+          "city": "Mumbai",
+          "cuisine": "South Indian",
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "price": 184,
+          "quantity": 1,
+          "total_price": 184,
+          "spice_level": 1,
+          "spice_category": "mild",
+          "prep_minutes": 10,
+          "dish_rating": 4.0,
+          "restaurant_rating": 3.7,
+          "recommendation_score": 0.7645,
+          "delivery": null
+        },
+        {
+          "dish_id": "D0346",
+          "dish_name": "Millet Khichdi (Large)",
+          "restaurant_id": "R014",
+          "restaurant_name": "Urban Kitchen 14",
+          "city": "Mumbai",
+          "cuisine": "Healthy",
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "price": 218,
+          "quantity": 1,
+          "total_price": 218,
+          "spice_level": 2,
+          "spice_category": "medium",
+          "prep_minutes": 12,
+          "dish_rating": 4.5,
+          "restaurant_rating": 3.4,
+          "recommendation_score": 0.7574,
+          "delivery": null
+        }
+      ]
+    },
+    "result_count": 3,
+    "latency_ms": 0.458
+  },
+  {
+    "scenario": "Dairy-free vegetarian dinner",
+    "request": {
+      "city": "Delhi",
+      "diet": "veg",
+      "budget": 350,
+      "allergens": [
+        "dairy"
+      ],
+      "limit": 3
+    },
+    "results": {
+      "city": "delhi",
+      "total_candidates": 500,
+      "eligible_dishes": 160,
+      "returned_dishes": 3,
+      "rejection_summary": {
+        "diet_violation": 131,
+        "allergen_violation": 148,
+        "budget_violation": 11,
+        "restaurant_closed": 50
+      },
+      "recommendations": [
+        {
+          "dish_id": "D0505",
+          "dish_name": "Vada Pav",
+          "restaurant_id": "R021",
+          "restaurant_name": "Dosa Cafe 21",
+          "city": "Delhi",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "gluten",
+            "peanut"
+          ],
+          "price": 92,
+          "quantity": 1,
+          "total_price": 92,
+          "spice_level": 4,
+          "spice_category": "spicy",
+          "prep_minutes": 12,
+          "dish_rating": 4.8,
+          "restaurant_rating": 4.7,
+          "recommendation_score": 0.8759,
+          "delivery": null
+        },
+        {
+          "dish_id": "D0525",
+          "dish_name": "Bhel Puri (Special)",
+          "restaurant_id": "R021",
+          "restaurant_name": "Dosa Cafe 21",
+          "city": "Delhi",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "peanut"
+          ],
+          "price": 92,
+          "quantity": 1,
+          "total_price": 92,
+          "spice_level": 3,
+          "spice_category": "medium",
+          "prep_minutes": 12,
+          "dish_rating": 4.7,
+          "restaurant_rating": 4.7,
+          "recommendation_score": 0.8703,
+          "delivery": null
+        },
+        {
+          "dish_id": "D0517",
+          "dish_name": "Dabeli (Regular)",
+          "restaurant_id": "R021",
+          "restaurant_name": "Dosa Cafe 21",
+          "city": "Delhi",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "peanut",
+            "gluten"
+          ],
+          "price": 115,
+          "quantity": 1,
+          "total_price": 115,
+          "spice_level": 1,
+          "spice_category": "mild",
+          "prep_minutes": 12,
+          "dish_rating": 4.7,
+          "restaurant_rating": 4.7,
+          "recommendation_score": 0.8539,
+          "delivery": null
+        }
+      ]
+    },
+    "result_count": 3,
+    "latency_ms": 0.676
+  },
+  {
+    "scenario": "Non-vegetarian food without shellfish",
+    "request": {
+      "city": "Chennai",
+      "diet": "nonveg",
+      "budget": 500,
+      "allergens": [
+        "shellfish"
+      ],
+      "limit": 3
+    },
+    "results": {
+      "city": "chennai",
+      "total_candidates": 500,
+      "eligible_dishes": 414,
+      "returned_dishes": 3,
+      "rejection_summary": {
+        "allergen_violation": 51,
+        "budget_violation": 10,
+        "restaurant_closed": 25
+      },
+      "recommendations": [
+        {
+          "dish_id": "D2697",
+          "dish_name": "Hyderabadi Chicken Biryani (Large)",
+          "restaurant_id": "R108",
+          "restaurant_name": "Grill Darbar 108",
+          "city": "Chennai",
+          "cuisine": "Biryani",
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "allergens": [],
+          "price": 228,
+          "quantity": 1,
+          "total_price": 228,
+          "spice_level": 5,
+          "spice_category": "spicy",
+          "prep_minutes": 10,
+          "dish_rating": 4.8,
+          "restaurant_rating": 4.6,
+          "recommendation_score": 0.8319,
+          "delivery": null
+        },
+        {
+          "dish_id": "D1479",
+          "dish_name": "Paneer Biryani",
+          "restaurant_id": "R060",
+          "restaurant_name": "Masala House 60",
+          "city": "Chennai",
+          "cuisine": "Biryani",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "dairy",
+            "tree_nut"
+          ],
+          "price": 184,
+          "quantity": 1,
+          "total_price": 184,
+          "spice_level": 4,
+          "spice_category": "spicy",
+          "prep_minutes": 10,
+          "dish_rating": 4.2,
+          "restaurant_rating": 4.2,
+          "recommendation_score": 0.8107,
+          "delivery": null
+        },
+        {
+          "dish_id": "D2989",
+          "dish_name": "Schezwan Fried Rice (Combo)",
+          "restaurant_id": "R120",
+          "restaurant_name": "Urban Point 120",
+          "city": "Chennai",
+          "cuisine": "Chinese",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "soy"
+          ],
+          "price": 184,
+          "quantity": 1,
+          "total_price": 184,
+          "spice_level": 5,
+          "spice_category": "spicy",
+          "prep_minutes": 15,
+          "dish_rating": 4.8,
+          "restaurant_rating": 3.4,
+          "recommendation_score": 0.8084,
+          "delivery": null
+        }
+      ]
+    },
+    "result_count": 3,
+    "latency_ms": 1.659
+  },
+  {
+    "scenario": "Two portions within total budget",
+    "request": {
+      "city": "Pune",
+      "diet": "veg",
+      "budget": 500,
+      "quantity": 2,
+      "limit": 3
+    },
+    "results": {
+      "city": "pune",
+      "total_candidates": 500,
+      "eligible_dishes": 212,
+      "returned_dishes": 3,
+      "rejection_summary": {
+        "diet_violation": 110,
+        "budget_violation": 153,
+        "restaurant_closed": 25
+      },
+      "recommendations": [
+        {
+          "dish_id": "D1917",
+          "dish_name": "Pav Bhaji (Special)",
+          "restaurant_id": "R077",
+          "restaurant_name": "Green Cafe 77",
+          "city": "Pune",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "gluten",
+            "dairy"
+          ],
+          "price": 114,
+          "quantity": 2,
+          "total_price": 228,
+          "spice_level": 3,
+          "spice_category": "medium",
+          "prep_minutes": 12,
+          "dish_rating": 4.7,
+          "restaurant_rating": 4.6,
+          "recommendation_score": 0.8196,
+          "delivery": null
+        },
+        {
+          "dish_id": "D0573",
+          "dish_name": "Rasmalai (Large)",
+          "restaurant_id": "R023",
+          "restaurant_name": "Chaat Point 23",
+          "city": "Pune",
+          "cuisine": "Desserts",
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+            "dairy",
+            "tree_nut"
+          ],
+          "price": 126,
+          "quantity": 2,
+          "total_price": 252,
+          "spice_level": 1,
+          "spice_category": "mild",
+          "prep_minutes": 10,
+          "dish_rating": 4.7,
+          "restaurant_rating": 4.6,
+          "recommendation_score": 0.8143,
+          "delivery": null
+        },
+        {
+          "dish_id": "D2509",
+          "dish_name": "Dabeli (Large)",
+          "restaurant_id": "R101",
+          "restaurant_name": "Dosa Darbar 101",
+          "city": "Pune",
+          "cuisine": "Street Food",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+            "peanut",
+            "gluten"
+          ],
+          "price": 115,
+          "quantity": 2,
+          "total_price": 230,
+          "spice_level": 3,
+          "spice_category": "medium",
+          "prep_minutes": 10,
+          "dish_rating": 4.8,
+          "restaurant_rating": 3.8,
+          "recommendation_score": 0.8117,
+          "delivery": null
+        }
+      ]
+    },
+    "result_count": 3,
+    "latency_ms": 0.887
+  },
+  {
+    "scenario": "Impossible budget",
+    "request": {
+      "city": "Hyderabad",
+      "diet": "veg",
+      "budget": 10,
+      "limit": 3
+    },
+    "results": {
+      "city": "hyderabad",
+      "total_candidates": 500,
+      "eligible_dishes": 0,
+      "returned_dishes": 0,
+      "rejection_summary": {
+        "budget_violation": 278,
+        "diet_violation": 197,
+        "restaurant_closed": 25
+      },
+      "recommendations": []
+    },
+    "result_count": 0,
+    "latency_ms": 0.483
+  }
+]
