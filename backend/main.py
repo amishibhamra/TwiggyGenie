@@ -2,6 +2,8 @@ from backend.api.addresses import router as addresses_router
 from backend.api.evaluation import router as evaluation_router
 from backend.api.auth import router as auth_router
 from backend.api.profile import router as profile_router
+from backend.api.restaurants import router as restaurants_router
+from backend.api.recommendations import router as recommendations_router
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -16,6 +18,8 @@ app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(addresses_router)
 app.include_router(evaluation_router)
+app.include_router(restaurants_router)
+app.include_router(recommendations_router)
 
 @app.get("/")
 def root():
