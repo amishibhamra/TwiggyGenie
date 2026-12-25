@@ -8,7 +8,13 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy import delete, update
-
+from backend.services.order_simulator import (
+    synchronize_order_status,
+    get_elapsed_seconds,
+    calculate_current_status,
+    CANCELLABLE_STATUSES,
+    SIMULATION_DURATION
+)
 from backend.database.models import (
     Cart,
     CartItem,
@@ -652,6 +658,328 @@ def place_order(
         db.commit()
 
         return result
+
+    except Exception:
+
+        db.rollback()
+
+        raise
+
+
+
+def get_owned_order(
+    db: Session,
+    user_id: str,
+    order_id: str
+):
+
+    order = db.scalar(
+        select(Order).where(
+            Order.id == order_id,
+            Order.user_id == user_id
+        )
+    )
+
+    if order is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Order not found."
+        )
+
+    return order
+
+
+def build_order_tracking_response(
+    db: Session,
+    order: Order
+):
+
+    items = db.scalars(
+        select(OrderItem)
+        .where(
+            OrderItem.order_id == order.id
+        )
+        .order_by(OrderItem.id)
+    ).all()
+
+    history = db.scalars(
+        select(OrderStatusHistory)
+        .where(
+            OrderStatusHistory.order_id == order.id
+        )
+        .order_by(
+            OrderStatusHistory.timestamp,
+            OrderStatusHistory.id
+        )
+    ).all()
+
+    elapsed = min(
+        get_elapsed_seconds(order),
+        SIMULATION_DURATION
+    )
+
+    if order.status == "CANCELLED":
+
+        cancelled_entries = [
+            entry
+            for entry in history
+            if entry.status == "CANCELLED"
+        ]
+
+        if cancelled_entries:
+
+            cancelled_at = normalize_datetime(
+                cancelled_entries[-1].timestamp
+            )
+
+            created_at = normalize_datetime(
+                order.created_at
+            )
+
+            elapsed = max(
+                0,
+                int(
+                    (
+                        cancelled_at - created_at
+                    ).total_seconds()
+                )
+            )
+
+    remaining = max(
+        0,
+        SIMULATION_DURATION - elapsed
+    )
+
+    if order.status in {
+        "CANCELLED",
+        "DELIVERED"
+    }:
+
+        remaining = 0
+
+    return {
+        "order_id": order.id,
+        "confirmation_id": order.confirmation_id,
+        "status": order.status,
+        "total": order.total,
+        "delivery_address": order.delivery_address,
+        "estimated_delivery_minutes":
+            order.estimated_delivery_minutes,
+        "created_at": order.created_at,
+        "items": [
+            {
+                "dish_id": item.dish_id,
+                "dish_name": item.dish_name,
+                "quantity": item.quantity,
+                "unit_price": item.unit_price,
+                "total_price":
+                    item.quantity * item.unit_price
+            }
+            for item in items
+        ],
+        "status_history": [
+            {
+                "status": entry.status,
+                "timestamp": entry.timestamp
+            }
+            for entry in history
+        ],
+        "can_cancel":
+            order.status in CANCELLABLE_STATUSES,
+        "simulation_elapsed_seconds": elapsed,
+        "simulation_remaining_seconds": remaining,
+        "message": (
+            f"Current order status: {order.status}"
+        )
+    }
+
+
+def track_order(
+    db: Session,
+    user_id: str,
+    order_id: str
+):
+
+    try:
+
+        order = get_owned_order(
+            db,
+            user_id,
+            order_id
+        )
+
+        synchronize_order_status(
+            db,
+            order
+        )
+
+        response = build_order_tracking_response(
+            db,
+            order
+        )
+
+        db.commit()
+
+        return response
+
+    except Exception:
+
+        db.rollback()
+
+        raise
+
+
+def get_order_history(
+    db: Session,
+    user_id: str
+):
+
+    try:
+
+        orders = db.scalars(
+            select(Order)
+            .where(
+                Order.user_id == user_id
+            )
+            .order_by(
+                Order.created_at.desc()
+            )
+        ).all()
+
+        results = []
+
+        for order in orders:
+
+            synchronize_order_status(
+                db,
+                order
+            )
+
+            results.append(
+                build_order_tracking_response(
+                    db,
+                    order
+                )
+            )
+
+        db.commit()
+
+        return {
+            "total_orders": len(results),
+            "orders": results
+        }
+
+    except Exception:
+
+        db.rollback()
+
+        raise
+
+
+def cancel_order(
+    db: Session,
+    user_id: str,
+    order_id: str
+):
+
+    try:
+
+        order = get_owned_order(
+            db,
+            user_id,
+            order_id
+        )
+
+        synchronize_order_status(
+            db,
+            order
+        )
+
+        if order.status == "CANCELLED":
+
+            response = build_order_tracking_response(
+                db,
+                order
+            )
+
+            db.commit()
+
+            return response
+
+        if (
+            order.status not in CANCELLABLE_STATUSES
+            or calculate_current_status(order)
+                not in CANCELLABLE_STATUSES
+        ):
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Order cannot be cancelled "
+                    "after preparation begins."
+                )
+            )
+
+        now = datetime.now(timezone.utc)
+
+        cancellation_cutoff = (
+            now - timedelta(seconds=20)
+        )
+
+        result = db.execute(
+            update(Order)
+            .where(
+                Order.id == order_id,
+                Order.user_id == user_id,
+                Order.status.in_(
+                    CANCELLABLE_STATUSES
+                ),
+                Order.created_at >
+                    cancellation_cutoff
+            )
+            .values(
+                status="CANCELLED"
+            )
+            .execution_options(
+                synchronize_session=False
+            )
+        )
+
+        if result.rowcount != 1:
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Order status changed. "
+                    "Cancellation is unavailable."
+                )
+            )
+
+        history = OrderStatusHistory(
+            order_id=order.id,
+            status="CANCELLED",
+            timestamp=now
+        )
+
+        db.add(history)
+
+        db.flush()
+
+        db.refresh(order)
+
+        response = build_order_tracking_response(
+            db,
+            order
+        )
+
+        response["message"] = (
+            "Order cancelled successfully."
+        )
+
+        db.commit()
+
+        return response
 
     except Exception:
 

@@ -7,6 +7,16 @@ from backend.database.connection import get_db
 
 from backend.database.models import User
 from backend.schemas.order import (
+    OrderTrackingResponse,
+    OrderHistoryResponse
+)
+
+from backend.services.order_service import (
+    track_order,
+    get_order_history,
+    cancel_order
+)
+from backend.schemas.order import (
     PlaceOrderRequest,
     OrderResponse
 )
@@ -81,4 +91,69 @@ def create_order(
         confirmation_id=data.confirmation_id,
         confirmed=data.confirmed,
         extra_confirmed=data.extra_confirmed
+    )
+
+@router.get(
+    "",
+    response_model=OrderHistoryResponse
+)
+def list_orders(
+
+    current_user: User = Depends(
+        get_current_user
+    ),
+
+    db: Session = Depends(get_db)
+
+):
+
+    return get_order_history(
+        db=db,
+        user_id=current_user.id
+    )
+
+
+@router.get(
+    "/{order_id}",
+    response_model=OrderTrackingResponse
+)
+def get_order(
+
+    order_id: str,
+
+    current_user: User = Depends(
+        get_current_user
+    ),
+
+    db: Session = Depends(get_db)
+
+):
+
+    return track_order(
+        db=db,
+        user_id=current_user.id,
+        order_id=order_id
+    )
+
+
+@router.post(
+    "/{order_id}/cancel",
+    response_model=OrderTrackingResponse
+)
+def cancel_existing_order(
+
+    order_id: str,
+
+    current_user: User = Depends(
+        get_current_user
+    ),
+
+    db: Session = Depends(get_db)
+
+):
+
+    return cancel_order(
+        db=db,
+        user_id=current_user.id,
+        order_id=order_id
     )

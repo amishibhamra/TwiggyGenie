@@ -107,3 +107,27 @@ class OrderResponse(BaseModel):
     created_at: datetime
 
     message: str
+
+class OrderStatusHistoryResponse(BaseModel):
+
+    status: str
+
+    timestamp: datetime
+
+
+class OrderTrackingResponse(OrderResponse):
+
+    status_history: list[OrderStatusHistoryResponse]
+
+    can_cancel: bool
+
+    simulation_elapsed_seconds: int
+
+    simulation_remaining_seconds: int
+
+
+class OrderHistoryResponse(BaseModel):
+
+    total_orders: int
+
+    orders: list[OrderTrackingResponse]
