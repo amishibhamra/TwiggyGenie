@@ -1,0 +1,2291 @@
+[
+  {
+    "name": "health_check",
+    "description": "Check authenticated MCP connectivity.",
+    "input_schema": {
+      "properties": {},
+      "title": "health_checkArguments",
+      "type": "object"
+    },
+    "output_schema": null
+  },
+  {
+    "name": "search_restaurants",
+    "description": "\n        Search open restaurants in the authenticated\n        user's city.\n\n        Applies saved diet, allergens and applicable\n        dish price limits.\n        ",
+    "input_schema": {
+      "properties": {
+        "cuisine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cuisine"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "min_rating": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Min Rating",
+          "type": "number"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Price"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "search_restaurantsArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "RestaurantResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "cuisine": {
+              "title": "Cuisine",
+              "type": "string"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "lat": {
+              "title": "Lat",
+              "type": "number"
+            },
+            "lng": {
+              "title": "Lng",
+              "type": "number"
+            },
+            "is_open": {
+              "title": "Is Open",
+              "type": "boolean"
+            },
+            "price_band": {
+              "title": "Price Band",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "rating",
+            "lat",
+            "lng",
+            "is_open",
+            "price_band"
+          ],
+          "title": "RestaurantResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "result": {
+          "items": {
+            "$ref": "#/$defs/RestaurantResponse"
+          },
+          "title": "Result",
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "search_restaurantsOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_menu",
+    "description": "\n        Retrieve dishes from a restaurant, filtered\n        by the user's saved diet and allergens.\n        ",
+    "input_schema": {
+      "properties": {
+        "restaurant_id": {
+          "pattern": "^R[0-9]{3}$",
+          "title": "Restaurant Id",
+          "type": "string"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Price"
+        },
+        "max_spice": {
+          "default": 5,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Spice",
+          "type": "integer"
+        },
+        "min_rating": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Min Rating",
+          "type": "number"
+        }
+      },
+      "required": [
+        "restaurant_id"
+      ],
+      "title": "get_menuArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DishResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "price": {
+              "title": "Price",
+              "type": "number"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "restaurant_id",
+            "name",
+            "veg_type",
+            "jain_friendly",
+            "spice_level",
+            "allergens",
+            "price",
+            "prep_minutes",
+            "rating"
+          ],
+          "title": "DishResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "result": {
+          "items": {
+            "$ref": "#/$defs/DishResponse"
+          },
+          "title": "Result",
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "get_menuOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "add_to_cart",
+    "description": "\n        Add a validated dish to the user's cart.\n\n        Use a dish ID returned by a menu or\n        recommendation tool.\n\n        Adding food does not place an order.\n        ",
+    "input_schema": {
+      "properties": {
+        "dish_id": {
+          "pattern": "^D[0-9]{4}$",
+          "title": "Dish Id",
+          "type": "string"
+        },
+        "quantity": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dish_id"
+      ],
+      "title": "add_to_cartArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "budget_remaining": {
+          "title": "Budget Remaining",
+          "type": "integer"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart_id",
+        "version",
+        "items",
+        "total_items",
+        "subtotal",
+        "budget",
+        "within_budget",
+        "budget_remaining",
+        "requires_extra_confirmation",
+        "warnings"
+      ],
+      "title": "CartResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "view_cart",
+    "description": "\n        Retrieve cart items, quantities, prices,\n        subtotal, budget and safety warnings.\n        ",
+    "input_schema": {
+      "properties": {},
+      "title": "view_cartArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "budget_remaining": {
+          "title": "Budget Remaining",
+          "type": "integer"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart_id",
+        "version",
+        "items",
+        "total_items",
+        "subtotal",
+        "budget",
+        "within_budget",
+        "budget_remaining",
+        "requires_extra_confirmation",
+        "warnings"
+      ],
+      "title": "CartResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_cart_item",
+    "description": "\n        Set an existing cart item's total quantity.\n\n        Use the cart item ID, not the dish ID.\n        ",
+    "input_schema": {
+      "properties": {
+        "item_id": {
+          "format": "uuid",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item_id",
+        "quantity"
+      ],
+      "title": "update_cart_itemArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "budget_remaining": {
+          "title": "Budget Remaining",
+          "type": "integer"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart_id",
+        "version",
+        "items",
+        "total_items",
+        "subtotal",
+        "budget",
+        "within_budget",
+        "budget_remaining",
+        "requires_extra_confirmation",
+        "warnings"
+      ],
+      "title": "CartResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "remove_cart_item",
+    "description": "\n        Remove a particular item from the\n        authenticated user's cart.\n        ",
+    "input_schema": {
+      "properties": {
+        "item_id": {
+          "format": "uuid",
+          "title": "Item Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "remove_cart_itemArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "budget_remaining": {
+          "title": "Budget Remaining",
+          "type": "integer"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart_id",
+        "version",
+        "items",
+        "total_items",
+        "subtotal",
+        "budget",
+        "within_budget",
+        "budget_remaining",
+        "requires_extra_confirmation",
+        "warnings"
+      ],
+      "title": "CartResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "clear_cart",
+    "description": "\n        Empty the cart only when explicitly\n        requested by the user.\n        ",
+    "input_schema": {
+      "properties": {},
+      "title": "clear_cartArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "budget_remaining": {
+          "title": "Budget Remaining",
+          "type": "integer"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cart_id",
+        "version",
+        "items",
+        "total_items",
+        "subtotal",
+        "budget",
+        "within_budget",
+        "budget_remaining",
+        "requires_extra_confirmation",
+        "warnings"
+      ],
+      "title": "CartResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "preview_order",
+    "description": "\n        Preview the current order without placing it.\n\n        Returns items, total price, delivery address,\n        delivery estimate and confirmation ID.\n\n        Use an explicit budget only when supplied\n        or approved by the user.\n\n        Show the preview and wait for approval.\n        ",
+    "input_schema": {
+      "properties": {
+        "address_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Id"
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget"
+        }
+      },
+      "title": "preview_orderArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CartItemResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "quantity",
+            "unit_price",
+            "total_price",
+            "veg_type",
+            "jain_friendly",
+            "allergens"
+          ],
+          "title": "CartItemResponse",
+          "type": "object"
+        },
+        "DeliveryAddressResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "latitude": {
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "address",
+            "city",
+            "latitude",
+            "longitude"
+          ],
+          "title": "DeliveryAddressResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "cart_id": {
+          "title": "Cart Id",
+          "type": "string"
+        },
+        "cart_version": {
+          "title": "Cart Version",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CartItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total_items": {
+          "title": "Total Items",
+          "type": "integer"
+        },
+        "subtotal": {
+          "title": "Subtotal",
+          "type": "integer"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "within_budget": {
+          "title": "Within Budget",
+          "type": "boolean"
+        },
+        "delivery_address": {
+          "$ref": "#/$defs/DeliveryAddressResponse"
+        },
+        "estimated_delivery_minutes": {
+          "title": "Estimated Delivery Minutes",
+          "type": "integer"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "requires_confirmation": {
+          "default": true,
+          "title": "Requires Confirmation",
+          "type": "boolean"
+        },
+        "requires_extra_confirmation": {
+          "title": "Requires Extra Confirmation",
+          "type": "boolean"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confirmation_id",
+        "cart_id",
+        "cart_version",
+        "items",
+        "total_items",
+        "subtotal",
+        "total",
+        "budget",
+        "within_budget",
+        "delivery_address",
+        "estimated_delivery_minutes",
+        "expires_at",
+        "requires_extra_confirmation",
+        "message"
+      ],
+      "title": "OrderPreviewResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "place_order",
+    "description": "\n        Place an order using a valid confirmation ID.\n\n        Call only after explicit user approval.\n\n        Orders above Rs. 2000 require additional\n        confirmation.\n\n        Never automatically retry uncertain\n        order placement.\n        ",
+    "input_schema": {
+      "properties": {
+        "confirmation_id": {
+          "format": "uuid",
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "extra_confirmed": {
+          "default": false,
+          "title": "Extra Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "confirmation_id"
+      ],
+      "title": "place_orderArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DeliveryAddressResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "latitude": {
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "address",
+            "city",
+            "latitude",
+            "longitude"
+          ],
+          "title": "DeliveryAddressResponse",
+          "type": "object"
+        },
+        "OrderItemResponse": {
+          "properties": {
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "dish_id",
+            "dish_name",
+            "quantity",
+            "unit_price",
+            "total_price"
+          ],
+          "title": "OrderItemResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        },
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/OrderItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "delivery_address": {
+          "$ref": "#/$defs/DeliveryAddressResponse"
+        },
+        "estimated_delivery_minutes": {
+          "title": "Estimated Delivery Minutes",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "confirmation_id",
+        "status",
+        "items",
+        "total",
+        "delivery_address",
+        "estimated_delivery_minutes",
+        "created_at",
+        "message"
+      ],
+      "title": "OrderResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "track_order",
+    "description": "\n        Retrieve the user's current order status,\n        status history and cancellation eligibility.\n        ",
+    "input_schema": {
+      "properties": {
+        "order_id": {
+          "format": "uuid",
+          "title": "Order Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "title": "track_orderArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DeliveryAddressResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "latitude": {
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "address",
+            "city",
+            "latitude",
+            "longitude"
+          ],
+          "title": "DeliveryAddressResponse",
+          "type": "object"
+        },
+        "OrderItemResponse": {
+          "properties": {
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "dish_id",
+            "dish_name",
+            "quantity",
+            "unit_price",
+            "total_price"
+          ],
+          "title": "OrderItemResponse",
+          "type": "object"
+        },
+        "OrderStatusHistoryResponse": {
+          "properties": {
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "timestamp"
+          ],
+          "title": "OrderStatusHistoryResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        },
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/OrderItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "delivery_address": {
+          "$ref": "#/$defs/DeliveryAddressResponse"
+        },
+        "estimated_delivery_minutes": {
+          "title": "Estimated Delivery Minutes",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "status_history": {
+          "items": {
+            "$ref": "#/$defs/OrderStatusHistoryResponse"
+          },
+          "title": "Status History",
+          "type": "array"
+        },
+        "can_cancel": {
+          "title": "Can Cancel",
+          "type": "boolean"
+        },
+        "simulation_elapsed_seconds": {
+          "title": "Simulation Elapsed Seconds",
+          "type": "integer"
+        },
+        "simulation_remaining_seconds": {
+          "title": "Simulation Remaining Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "order_id",
+        "confirmation_id",
+        "status",
+        "items",
+        "total",
+        "delivery_address",
+        "estimated_delivery_minutes",
+        "created_at",
+        "message",
+        "status_history",
+        "can_cancel",
+        "simulation_elapsed_seconds",
+        "simulation_remaining_seconds"
+      ],
+      "title": "OrderTrackingResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "cancel_order",
+    "description": "\n        Cancel an order only when requested\n        by the user.\n\n        The backend validates cancellation\n        eligibility.\n        ",
+    "input_schema": {
+      "properties": {
+        "order_id": {
+          "format": "uuid",
+          "title": "Order Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "title": "cancel_orderArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DeliveryAddressResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "latitude": {
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "address",
+            "city",
+            "latitude",
+            "longitude"
+          ],
+          "title": "DeliveryAddressResponse",
+          "type": "object"
+        },
+        "OrderItemResponse": {
+          "properties": {
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "dish_id",
+            "dish_name",
+            "quantity",
+            "unit_price",
+            "total_price"
+          ],
+          "title": "OrderItemResponse",
+          "type": "object"
+        },
+        "OrderStatusHistoryResponse": {
+          "properties": {
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "timestamp"
+          ],
+          "title": "OrderStatusHistoryResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        },
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/OrderItemResponse"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "delivery_address": {
+          "$ref": "#/$defs/DeliveryAddressResponse"
+        },
+        "estimated_delivery_minutes": {
+          "title": "Estimated Delivery Minutes",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "status_history": {
+          "items": {
+            "$ref": "#/$defs/OrderStatusHistoryResponse"
+          },
+          "title": "Status History",
+          "type": "array"
+        },
+        "can_cancel": {
+          "title": "Can Cancel",
+          "type": "boolean"
+        },
+        "simulation_elapsed_seconds": {
+          "title": "Simulation Elapsed Seconds",
+          "type": "integer"
+        },
+        "simulation_remaining_seconds": {
+          "title": "Simulation Remaining Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "order_id",
+        "confirmation_id",
+        "status",
+        "items",
+        "total",
+        "delivery_address",
+        "estimated_delivery_minutes",
+        "created_at",
+        "message",
+        "status_history",
+        "can_cancel",
+        "simulation_elapsed_seconds",
+        "simulation_remaining_seconds"
+      ],
+      "title": "OrderTrackingResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_order_history",
+    "description": "\n        Retrieve the authenticated user's\n        current and previous orders.\n        ",
+    "input_schema": {
+      "properties": {},
+      "title": "get_order_historyArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DeliveryAddressResponse": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "latitude": {
+              "title": "Latitude",
+              "type": "number"
+            },
+            "longitude": {
+              "title": "Longitude",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "address",
+            "city",
+            "latitude",
+            "longitude"
+          ],
+          "title": "DeliveryAddressResponse",
+          "type": "object"
+        },
+        "OrderItemResponse": {
+          "properties": {
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "unit_price": {
+              "title": "Unit Price",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "dish_id",
+            "dish_name",
+            "quantity",
+            "unit_price",
+            "total_price"
+          ],
+          "title": "OrderItemResponse",
+          "type": "object"
+        },
+        "OrderStatusHistoryResponse": {
+          "properties": {
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "timestamp"
+          ],
+          "title": "OrderStatusHistoryResponse",
+          "type": "object"
+        },
+        "OrderTrackingResponse": {
+          "properties": {
+            "order_id": {
+              "title": "Order Id",
+              "type": "string"
+            },
+            "confirmation_id": {
+              "title": "Confirmation Id",
+              "type": "string"
+            },
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/OrderItemResponse"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            },
+            "delivery_address": {
+              "$ref": "#/$defs/DeliveryAddressResponse"
+            },
+            "estimated_delivery_minutes": {
+              "title": "Estimated Delivery Minutes",
+              "type": "integer"
+            },
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "status_history": {
+              "items": {
+                "$ref": "#/$defs/OrderStatusHistoryResponse"
+              },
+              "title": "Status History",
+              "type": "array"
+            },
+            "can_cancel": {
+              "title": "Can Cancel",
+              "type": "boolean"
+            },
+            "simulation_elapsed_seconds": {
+              "title": "Simulation Elapsed Seconds",
+              "type": "integer"
+            },
+            "simulation_remaining_seconds": {
+              "title": "Simulation Remaining Seconds",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "order_id",
+            "confirmation_id",
+            "status",
+            "items",
+            "total",
+            "delivery_address",
+            "estimated_delivery_minutes",
+            "created_at",
+            "message",
+            "status_history",
+            "can_cancel",
+            "simulation_elapsed_seconds",
+            "simulation_remaining_seconds"
+          ],
+          "title": "OrderTrackingResponse",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "total_orders": {
+          "title": "Total Orders",
+          "type": "integer"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/OrderTrackingResponse"
+          },
+          "title": "Orders",
+          "type": "array"
+        }
+      },
+      "required": [
+        "total_orders",
+        "orders"
+      ],
+      "title": "OrderHistoryResponse",
+      "type": "object"
+    }
+  },
+  {
+    "name": "recommend_food",
+    "description": "\n        Recommend food using the custom Twiggy\n        recommendation engine.\n\n        The engine applies the authenticated\n        user's saved city, dietary preferences\n        and allergen restrictions.\n\n        Additional allergens are combined with\n        saved allergens and cannot remove them.\n\n        Budget represents the total budget for\n        the requested quantity.\n\n        Delivery estimates use the selected or\n        default delivery address.\n\n        Use strict_spice when the requested\n        spice category is a strict requirement.\n\n        Returns ranked recommendations with\n        dish IDs, restaurant IDs, prices,\n        delivery estimates and safety details.\n\n        This tool does not modify the cart\n        or place an order.\n        ",
+    "input_schema": {
+      "properties": {
+        "budget": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget"
+        },
+        "allergens": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allergens"
+        },
+        "spice": {
+          "anyOf": [
+            {
+              "enum": [
+                "mild",
+                "medium",
+                "spicy"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spice"
+        },
+        "cuisine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cuisine"
+        },
+        "dish_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dish Name"
+        },
+        "restaurant_id": {
+          "anyOf": [
+            {
+              "pattern": "^R[0-9]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restaurant Id"
+        },
+        "address_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F-]{36}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Id"
+        },
+        "quantity": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "max_delivery_minutes": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Delivery Minutes"
+        },
+        "strict_spice": {
+          "default": false,
+          "title": "Strict Spice",
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "recommend_foodArguments",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "DeliveryEstimate": {
+          "properties": {
+            "distance_km": {
+              "title": "Distance Km",
+              "type": "number"
+            },
+            "delivery_minutes": {
+              "title": "Delivery Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "distance_km",
+            "delivery_minutes"
+          ],
+          "title": "DeliveryEstimate",
+          "type": "object"
+        },
+        "RecommendedDish": {
+          "properties": {
+            "dish_id": {
+              "title": "Dish Id",
+              "type": "string"
+            },
+            "dish_name": {
+              "title": "Dish Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "restaurant_name": {
+              "title": "Restaurant Name",
+              "type": "string"
+            },
+            "city": {
+              "title": "City",
+              "type": "string"
+            },
+            "cuisine": {
+              "title": "Cuisine",
+              "type": "string"
+            },
+            "veg_type": {
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "price": {
+              "title": "Price",
+              "type": "number"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "total_price": {
+              "title": "Total Price",
+              "type": "number"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "spice_category": {
+              "title": "Spice Category",
+              "type": "string"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "dish_rating": {
+              "title": "Dish Rating",
+              "type": "number"
+            },
+            "restaurant_rating": {
+              "title": "Restaurant Rating",
+              "type": "number"
+            },
+            "recommendation_score": {
+              "title": "Recommendation Score",
+              "type": "number"
+            },
+            "delivery": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DeliveryEstimate"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "dish_id",
+            "dish_name",
+            "restaurant_id",
+            "restaurant_name",
+            "city",
+            "cuisine",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "price",
+            "quantity",
+            "total_price",
+            "spice_level",
+            "spice_category",
+            "prep_minutes",
+            "dish_rating",
+            "restaurant_rating",
+            "recommendation_score"
+          ],
+          "title": "RecommendedDish",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "total_candidates": {
+          "title": "Total Candidates",
+          "type": "integer"
+        },
+        "eligible_dishes": {
+          "title": "Eligible Dishes",
+          "type": "integer"
+        },
+        "returned_dishes": {
+          "title": "Returned Dishes",
+          "type": "integer"
+        },
+        "rejection_summary": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Rejection Summary",
+          "type": "object"
+        },
+        "recommendations": {
+          "items": {
+            "$ref": "#/$defs/RecommendedDish"
+          },
+          "title": "Recommendations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "city",
+        "total_candidates",
+        "eligible_dishes",
+        "returned_dishes",
+        "rejection_summary",
+        "recommendations"
+      ],
+      "title": "RecommendationResponse",
+      "type": "object"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "total_tests": 10,
+  "passed": 10,
+  "results": [
+    {
+      "test": "Nonvegetarian dish rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Peanut allergen rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Cross-user cart access blocked",
+      "status": "passed"
+    },
+    {
+      "test": "Cross-user confirmation blocked",
+      "status": "passed"
+    },
+    {
+      "test": "Old confirmation invalidated",
+      "status": "passed"
+    },
+    {
+      "test": "Order exceeding budget rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Unknown confirmation rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Cross-user order access blocked",
+      "status": "passed"
+    },
+    {
+      "test": "Additional confirmation enforced",
+      "status": "passed"
+    },
+    {
+      "test": "Restaurant descriptions excluded",
+      "status": "passed"
+    }
+  ]
+}
