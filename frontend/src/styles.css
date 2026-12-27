@@ -8,3 +8,60 @@
 @media(max-width:1050px){.app-shell{grid-template-columns:180px minmax(0,1fr)}.sidebar{padding:22px 10px}.sidebar .brand{font-size:1.08rem;gap:3px}.sidebar .brand-mark{width:30px;height:30px;font-size:20px}.dashboard-grid{grid-template-columns:minmax(0,1fr) 265px;gap:13px;padding:22px 15px}.panel{padding:14px}.chat-heading{flex-wrap:wrap}.recommendation-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.auth-layout{grid-template-columns:1fr}.auth-banner{min-height:300px;padding:25px}.auth-hero{margin:22px 0 0}.auth-hero h1{font-size:3rem}.auth-hero>p:not(.eyebrow){font-size:.9rem;margin:10px 0}.auth-feature,.auth-note{display:none}.auth-form{padding:20px 14px}.app-shell{display:flex;flex-direction:column}.sidebar{height:auto;position:sticky;top:0;z-index:20;padding:10px}.sidebar .brand{margin:0 0 8px}.nav-label,.sidebar-bottom .local-status{display:none}.sidebar nav{flex-direction:row;overflow-x:auto;gap:3px}.sidebar nav button{white-space:nowrap;padding:7px 8px;font-size:.74rem;gap:5px}.sidebar-bottom{position:absolute;right:12px;top:6px}.logout{margin:0;white-space:nowrap;width:auto}.topbar{height:52px;padding:0 14px}.top-right{gap:5px}.dashboard-grid{grid-template-columns:1fr;padding:18px 12px}.chat-area{min-height:0}.chat-scroll{max-height:480px;min-height:210px}.right-column{grid-row:auto}.recommendation-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.content-page{padding:20px 12px}.section-title{align-items:start}.timeline{gap:2px}.timeline small{font-size:.58rem}.form-grid{gap:0 8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Time-aware meal discovery */
+
+.meal-suggestions {
+    margin: 6px 0;
+    padding: 14px 16px;
+    border: 1px solid #d3e1d5;
+    background: #edf3e9;
+    border-radius: 14px;
+}
+
+.meal-suggestions-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #173d32;
+}
+
+.meal-suggestions-heading span {
+    font-size: 11px;
+    color: #567568;
+}
+
+.meal-suggestions p {
+    font-size: 13px;
+    color: #526c5f;
+    margin: 5px 0 10px;
+}
+
+.meal-suggestions-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.meal-suggestions-buttons button {
+    padding: 8px 12px;
+    border: 1px solid #bdd1bf;
+    border-radius: 9px;
+    background: white;
+    color: #173d32;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.meal-suggestions-buttons button:hover {
+    background: #dce9dc;
+}
+
+.meal-suggestions-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

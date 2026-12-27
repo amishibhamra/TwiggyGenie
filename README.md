@@ -487,3 +487,28 @@ Indira Gandhi Delhi Technical University for Women
 
 GitHub: https://github.com/amishibhamra
 
+
+## Bonus: Time-Aware Meal Suggestions
+
+Genie automatically adapts food discovery suggestions to Indian
+local time using the Asia/Kolkata timezone.
+
+The five meal periods are breakfast, lunch, evening snacks,
+dinner and late-night cravings.
+
+Suggestions initiate real requests through the existing Genie
+agent and recommendation tools, preserving saved customer
+preferences and backend safety checks.
+
+The feature refreshes its meal period automatically and does not
+require an external API.
+
+Validation:
+- 11 automated time-boundary tests passed.
+- Frontend production build passed.
+
+Run the tests:
+
+    cd frontend
+    node --test src/mealTiming.test.js
+
