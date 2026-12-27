@@ -417,15 +417,15 @@ Run evaluations using simulated test accounts and inventory.
 
 Public website:
 
-https://5ba7-13-233-166-27.ngrok-free.app
+https://ned-centralistic-jacquelyn.ngrok-free.dev
 
 Public MCP endpoint:
 
-https://5ba7-13-233-166-27.ngrok-free.app/mcp
+https://ned-centralistic-jacquelyn.ngrok-free.dev/mcp
 
 Evaluation token endpoint:
 
-https://5ba7-13-233-166-27.ngrok-free.app/api/eval/token
+https://ned-centralistic-jacquelyn.ngrok-free.dev/api/eval/token
 
 Public connectivity testing verified:
 
