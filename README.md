@@ -417,15 +417,15 @@ Run evaluations using simulated test accounts and inventory.
 
 Public website:
 
-https://fe7c-2401-4900-1c89-3a16-7ddc-447f-5b40-9b09.ngrok-free.app
+https://5ba7-13-233-166-27.ngrok-free.app
 
 Public MCP endpoint:
 
-https://fe7c-2401-4900-1c89-3a16-7ddc-447f-5b40-9b09.ngrok-free.app/mcp
+https://5ba7-13-233-166-27.ngrok-free.app/mcp
 
 Evaluation token endpoint:
 
-https://fe7c-2401-4900-1c89-3a16-7ddc-447f-5b40-9b09.ngrok-free.app/api/eval/token
+https://5ba7-13-233-166-27.ngrok-free.app/api/eval/token
 
 Public connectivity testing verified:
 
@@ -435,10 +435,9 @@ Public connectivity testing verified:
 - Discovery of all 15 MCP tools
 - Successful authenticated MCP health tool execution
 
-The public demo currently depends on an active HTTPS tunnel and
-the local hosting machine. The URL and availability may change.
+The public demo runs on AWS EC2 with an HTTPS tunnel.
 
-It is not an independently hosted, always-online cloud deployment.
+The application is independently hosted on AWS EC2.
 
 ## Limitations
 
@@ -449,7 +448,7 @@ It is not an independently hosted, always-online cloud deployment.
 - CPU inference introduces response latency.
 - The evaluation harness does not cover every possible safety scenario.
 - Bonus features require additional end-to-end regression coverage.
-- The current public demo is dependent on the hosting machine.
+- Availability depends on AWS credits and ngrok quotas.
 - Production deployment would require additional operational hardening.
 
 ## Project Structure
@@ -512,3 +511,12 @@ Run the tests:
     cd frontend
     node --test src/mealTiming.test.js
 
+
+
+## AI Usage Log
+
+ChatGPT assisted with coding guidance, implementation, debugging, testing, documentation and deployment. Runtime inference uses locally hosted Qwen3-1.7B without external paid LLM APIs.
+
+## Cloud Deployment and Test Access
+
+Five systemd services run on AWS with automatic startup and restart. Test users can sign up through the website or request an evaluation bearer token using POST /api/eval/token.

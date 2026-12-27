@@ -1,4 +1,4 @@
-﻿# Twiggy Genie - Technical Architecture
+# Twiggy Genie - Technical Architecture
 
 ## 1. Design Goals
 
@@ -207,8 +207,7 @@ The demonstration exposes the unified gateway through an HTTPS tunnel.
 
 The local backend services are bound to the loopback interface.
 
-The deployment requires the host machine and relevant processes to
-remain online.
+AWS EC2 hosts five automatically restarting systemd services. The developer laptop is not required to remain online.
 
 ## 8. Evaluation and Trade-offs
 
@@ -223,3 +222,8 @@ confirmation over attempting to fulfil every ambiguous request.
 
 Benchmark results are available in benchmarks/evaluation_summary.json.
 
+
+
+## Conceptual Data Model
+
+Users own profiles, addresses, carts and orders. Restaurants own dishes. Carts contain dish selections. Order previews enforce confirmation. Surplus offers and reviews support additional features.
