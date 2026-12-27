@@ -146,3 +146,42 @@ def empty_cart(
         db=db,
         user_id=current_user.id
     )
+
+
+from pydantic import BaseModel, Field
+
+from backend.services.cart_service import swap_cart_item
+
+
+class SwapCartItemRequest(BaseModel):
+
+    dish_id: str = Field(
+        pattern=r"^D[0-9]{4}$"
+    )
+
+    expected_version: int = Field(ge=0)
+
+    budget: int | None = Field(
+        default=None, ge=1
+    )
+
+
+@router.post(
+    "/items/{item_id}/swap",
+    response_model=CartResponse
+)
+def swap_item(
+    item_id: str,
+    data: SwapCartItemRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    return swap_cart_item(
+        db=db,
+        user_id=current_user.id,
+        item_id=item_id,
+        dish_id=data.dish_id,
+        expected_version=data.expected_version,
+        budget=data.budget
+    )

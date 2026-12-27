@@ -11,44 +11,8 @@ from backend.database.connection import get_db
 from backend.database.models import User
 
 
-@pytest.fixture
-def client(tmp_path):
+from test_restaurant_api import client
 
-    database_path = tmp_path / "recommendation_test.db"
-
-    engine = create_engine(
-        f"sqlite:///{database_path}",
-        connect_args={
-            "check_same_thread": False
-        }
-    )
-
-    User.metadata.create_all(engine)
-
-    TestingSession = sessionmaker(bind=engine)
-
-    def override_get_db():
-
-        db = TestingSession()
-
-        try:
-            yield db
-        finally:
-            db.close()
-
-    app.dependency_overrides[get_db] = override_get_db
-
-    try:
-
-        with TestClient(app) as test_client:
-
-            yield test_client
-
-    finally:
-
-        app.dependency_overrides.pop(get_db, None)
-
-        engine.dispose()
 
 
 def create_user(client, **changes):

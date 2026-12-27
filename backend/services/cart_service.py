@@ -1,6 +1,10 @@
 
 from fastapi import HTTPException
 
+from backend.services.rescue_service import (
+    get_price_quote
+)
+
 from sqlalchemy import select, delete, update
 from sqlalchemy.orm import Session
 
@@ -253,7 +257,14 @@ def build_cart_response(
             item.dish_id
         )
 
-        unit_price = int(dish.price)
+        quote = get_price_quote(
+            db,
+            dish,
+            restaurant,
+            quantity=item.quantity
+        )
+
+        unit_price = int(quote["unit_price"])
 
         total_price = unit_price * item.quantity
 
@@ -284,6 +295,10 @@ def build_cart_response(
             "quantity": item.quantity,
             "unit_price": unit_price,
             "total_price": total_price,
+            "original_price": quote["original_price"],
+            "discount_percent": quote["discount_percent"],
+            "offer_id": quote["offer_id"],
+            "is_rescue_offer": quote["is_rescue_offer"],
             "veg_type": dish.veg_type,
             "jain_friendly": dish.jain_friendly,
             "allergens": dish.allergens or []
@@ -491,3 +506,109 @@ def clear_cart(
         db,
         user_id
     )
+
+
+def swap_cart_item(
+    db,
+    user_id,
+    item_id,
+    dish_id,
+    expected_version,
+    budget=None
+):
+
+    try:
+        cart = get_user_cart(db, user_id)
+        profile = get_user_profile(db, user_id)
+
+        if cart.version != expected_version:
+            raise HTTPException(
+                status_code=409,
+                detail="Cart changed. Please choose again."
+            )
+
+        original = get_owned_cart_item(
+            db, cart.id, item_id
+        )
+
+        if original.dish_id == dish_id:
+            raise HTTPException(
+                status_code=400,
+                detail="Choose a different dish."
+            )
+
+        dish, restaurant = get_dish_and_restaurant(
+            db, dish_id
+        )
+
+        validate_dish_safety(
+            dish, restaurant, profile
+        )
+
+        increment_cart_version(db, cart)
+
+        existing = db.scalar(
+            select(CartItem).where(
+                CartItem.cart_id == cart.id,
+                CartItem.dish_id == dish_id
+            )
+        )
+
+        if existing is not None:
+
+            quantity = (
+                existing.quantity + original.quantity
+            )
+
+            if quantity > MAX_QUANTITY:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Maximum quantity is 100."
+                )
+
+            existing.quantity = quantity
+            db.delete(original)
+
+        else:
+            original.dish_id = dish_id
+
+        db.flush()
+
+        result = build_cart_response(db, user_id)
+
+        permitted_budget = int(profile.budget)
+
+        if budget is not None:
+            permitted_budget = min(
+                permitted_budget, budget
+            )
+
+        if result["subtotal"] > permitted_budget:
+            raise HTTPException(
+                status_code=400,
+                detail="Replacement exceeds your budget."
+            )
+
+        # Check every remaining cart item.
+
+        for item in result["items"]:
+
+            current_dish, current_restaurant = (
+                get_dish_and_restaurant(
+                    db, item["dish_id"]
+                )
+            )
+
+            validate_dish_safety(
+                current_dish,
+                current_restaurant,
+                profile
+            )
+
+        db.commit()
+
+        return result
+
+    except Exception:
+        db.rollback()
+        raise

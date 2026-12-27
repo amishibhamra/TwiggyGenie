@@ -189,6 +189,38 @@ def register_commerce_tools(mcp: FastMCP):
 
         return CartResponse.model_validate(result)
 
+
+    @mcp.tool()
+    async def swap_cart_item(
+        item_id: Annotated[
+            str, Field(min_length=1, max_length=36)
+        ],
+        dish_id: Annotated[
+            str, Field(pattern=r"^D[0-9]{4}$")
+        ],
+        expected_version: Annotated[
+            int, Field(ge=0)
+        ],
+        budget: Annotated[
+            int | None, Field(ge=1)
+        ] = None
+    ) -> CartResponse:
+        """
+        Replace a cart item atomically with another
+        eligible dish while preserving its quantity.
+        """
+
+        result = await commerce_client.post(
+            f"/api/cart/items/{item_id}/swap",
+            data={
+                "dish_id": dish_id,
+                "expected_version": expected_version,
+                "budget": budget
+            }
+        )
+
+        return CartResponse.model_validate(result)
+
     @mcp.tool()
     async def clear_cart() -> CartResponse:
         """

@@ -215,7 +215,10 @@ class RecommendationEngine:
         user_lat=None,
         user_lng=None,
         strict_spice=False,
-        limit=10
+        limit=10,
+        price_quotes=None,
+        restaurant_open=None,
+        rescue_only=False
     ):
 
         city = city.strip().casefold()
@@ -341,9 +344,36 @@ class RecommendationEngine:
                 dish["restaurant_id"]
             ]
 
-            # 1. Restaurant availability
+            if (
+                price_quotes is not None
+                and dish["id"] not in price_quotes
+            ):
+                rejected["dish_unavailable"] += 1
+                continue
 
-            if not restaurant["is_open"]:
+            quote = (
+                price_quotes.get(dish["id"])
+                if price_quotes is not None
+                else None
+            )
+
+            if rescue_only and (
+                not quote
+                or not quote.get("is_rescue_offer")
+            ):
+                rejected["not_rescue_offer"] += 1
+                continue
+
+            available = (
+                restaurant_open.get(
+                    restaurant["id"], False
+                )
+                if restaurant_open is not None
+                else restaurant["is_open"]
+            )
+
+            # 1. Restaurant availability
+            if not available:
 
                 rejected["restaurant_closed"] += 1
                 continue
@@ -366,8 +396,15 @@ class RecommendationEngine:
                 rejected["allergen_violation"] += 1
                 continue
 
-            # 4. Budget restriction
+            # Apply server-calculated live pricing.
+            # Copy the dish to avoid modifying cached data.
+            if quote is not None:
+                dish = {
+                    **dish,
+                    "price": quote["unit_price"]
+                }
 
+            # 4. Budget restriction
             total_price = (
                 dish["price"] * quantity
             )
@@ -471,6 +508,14 @@ class RecommendationEngine:
                 "recommendation_score": score,
                 "delivery": delivery
             }
+
+            if quote is not None:
+
+                result.update({
+                    key: value
+                    for key, value in quote.items()
+                    if key != "unit_price"
+                })
 
             results.append(result)
 

@@ -1,3 +1,8 @@
+from backend.services.rescue_service import (
+    get_price_quote,
+    consume_surplus_stock
+)
+
 
 import math
 
@@ -430,7 +435,8 @@ def place_order(
                 (
                     item["dish_id"],
                     item["quantity"],
-                    item["unit_price"]
+                    item["unit_price"],
+                    item.get("offer_id")
                 )
                 for item in items
             )
@@ -581,6 +587,46 @@ def place_order(
             raise HTTPException(
                 status_code=409,
                 detail="Confirmation is no longer available."
+            )
+
+        # Reserve surplus inventory inside
+        # the same transaction as order placement.
+
+        for item in current_cart["items"]:
+
+            if not item.get("offer_id"):
+                continue
+
+            dish, restaurant = get_dish_and_restaurant(
+                db,
+                item["dish_id"]
+            )
+
+            quote = get_price_quote(
+                db,
+                dish,
+                restaurant,
+                quantity=item["quantity"]
+            )
+
+            if (
+                quote["offer_id"] != item["offer_id"]
+                or quote["unit_price"] != item["unit_price"]
+            ):
+
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        "Rescue offer changed. "
+                        "Preview the order again."
+                    )
+                )
+
+            consume_surplus_stock(
+                db,
+                offer_id=item["offer_id"],
+                dish_id=item["dish_id"],
+                quantity=item["quantity"]
             )
 
         # 15. Create the order.

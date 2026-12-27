@@ -3,7 +3,19 @@ from functools import lru_cache
 
 from fastapi import HTTPException
 
-from sqlalchemy import select
+from sqlalchemy import select, func
+
+from datetime import datetime, timezone
+
+from backend.database.models import Dish, Restaurant
+
+from backend.database.rescue_models import SurplusOffer
+
+from backend.services.rescue_service import get_price_quote
+
+from backend.services.taste_service import (
+    personalize_recommendations
+)
 from sqlalchemy.orm import Session
 
 from backend.database.models import (
@@ -73,7 +85,8 @@ def get_delivery_address(
 def generate_recommendations(
     db: Session,
     user_id: str,
-    request: RecommendationRequest
+    request: RecommendationRequest,
+    rescue_only: bool = False
 ):
 
     profile = db.get(
@@ -130,6 +143,63 @@ def generate_recommendations(
             detail="A delivery address is required for delivery-time filtering."
         )
 
+    # Retrieve live prices from the commerce database.
+
+    database_dishes = db.execute(
+        select(Dish, Restaurant)
+        .join(
+            Restaurant,
+            Restaurant.id == Dish.restaurant_id
+        )
+        .where(
+            func.lower(Restaurant.city)
+            == profile.city.casefold()
+        )
+    ).all()
+
+    active_offer_ids = set(
+        db.scalars(
+            select(SurplusOffer.dish_id)
+            .where(
+                SurplusOffer.is_active.is_(True)
+            )
+        ).all()
+    )
+
+    now = datetime.now(timezone.utc)
+
+    price_quotes = {}
+    restaurant_open = {}
+
+    for dish, restaurant in database_dishes:
+
+        restaurant_open[restaurant.id] = (
+            restaurant.is_open
+        )
+
+        if dish.id in active_offer_ids:
+
+            quote = get_price_quote(
+                db,
+                dish,
+                restaurant,
+                quantity=request.quantity,
+                now=now
+            )
+
+        else:
+
+            quote = {
+                "dish_id": dish.id,
+                "unit_price": dish.price,
+                "original_price": dish.price,
+                "discount_percent": 0,
+                "offer_id": None,
+                "is_rescue_offer": False
+            }
+
+        price_quotes[dish.id] = quote
+
     engine = get_recommendation_engine()
 
     try:
@@ -164,7 +234,13 @@ def generate_recommendations(
 
             strict_spice=request.strict_spice,
 
-            limit=request.limit
+            limit=max(
+                request.limit,
+                len(price_quotes)
+            ),
+            price_quotes=price_quotes,
+            restaurant_open=restaurant_open,
+            rescue_only=rescue_only
         )
 
     except ValueError as error:
@@ -173,5 +249,23 @@ def generate_recommendations(
             status_code=400,
             detail=str(error)
         ) from error
+
+    # Personalization only reorders safe results.
+
+    safe_recommendations = (
+        personalize_recommendations(
+            db,
+            user_id,
+            results["recommendations"]
+        )
+    )
+
+    results["recommendations"] = (
+        safe_recommendations[:request.limit]
+    )
+
+    results["returned_dishes"] = len(
+        results["recommendations"]
+    )
 
     return results

@@ -45,3 +45,15 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Temporary integration files
+*.bak
+twiggy_integration.txt
+
+# Local coverage reports
+.coverage
+htmlcov/
+
